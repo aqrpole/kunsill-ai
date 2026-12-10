@@ -10,9 +10,9 @@ const LABELS = {
     council: "Local Council",
     channel: "Intake Channel",
     channels: {
-      web_form: "Citizen Web Form (Public)",
-      walk_in: "Walk-in Counter Log (Staff)",
-      phone_log: "Telephone Call Log (Staff)",
+      web: "Citizen Web Form (Public)",
+      walkin: "Walk-in Counter Log (Staff)",
+      phone: "Telephone Call Log (Staff)",
     },
     name: "Resident Full Name",
     namePlaceholder: "e.g. Maria Borg",
@@ -31,9 +31,9 @@ const LABELS = {
     council: "Kunsill Lokali",
     channel: "Kanal ta' Dħul",
     channels: {
-      web_form: "Formola Web taċ-Ċittadin",
-      walk_in: "Reġistrazzjoni fl-Uffiċċju (Staff)",
-      phone_log: "Reġistrazzjoni ta' Telefonata (Staff)",
+      web: "Formola Web taċ-Ċittadin",
+      walkin: "Reġistrazzjoni fl-Uffiċċju (Staff)",
+      phone: "Reġistrazzjoni ta' Telefonata (Staff)",
     },
     name: "Isem u Kunjom tar-Resident",
     namePlaceholder: "eż. Maria Borg",
@@ -51,7 +51,7 @@ export default function IntakePage() {
   const [lang, setLang] = useState("en");
   const [form, setForm] = useState({
     council: "Santa Lucija",
-    channel: "web_form",
+    channel: "web",
     citizen_name: "",
     contact: "",
     message: "",
@@ -69,14 +69,14 @@ export default function IntakePage() {
     setResult(null);
 
     try {
-      const res = await fetch("/api/backend/intake", {
+      const res = await fetch(`/api/v1/channels/${form.channel}/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to submit request");
+      if (!res.ok) throw new Error (data.error || "Failed to submit request");
 
       setResult(data.case);
       setForm((prev) => ({ ...prev, citizen_name: "", contact: "", message: "" }));
@@ -149,9 +149,9 @@ export default function IntakePage() {
                   onChange={(e) => setForm({ ...form, channel: e.target.value })}
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
                 >
-                  <option value="web_form">{t.channels.web_form}</option>
-                  <option value="walk_in">{t.channels.walk_in}</option>
-                  <option value="phone_log">{t.channels.phone_log}</option>
+                  <option value="web">{t.channels.web}</option>
+                  <option value="walkin">{t.channels.walkin}</option>
+                  <option value="phone">{t.channels.phone}</option>
                 </select>
               </div>
             </div>
