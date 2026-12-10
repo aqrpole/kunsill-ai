@@ -7,7 +7,9 @@ import cors              from "cors";
 import helmet            from "helmet";
 
 import indexRouter       from "./routes/index.js";
-import intakeRouter      from "./routes/intake.js";
+//import intakeRouter      from "./routes/intake.js"; //deleted
+
+import v1Router          from "./routes/v1/index.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -29,7 +31,9 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // Routes
 app.use("/", indexRouter);
-app.use("/intake", intakeRouter);
+//app.use("/intake", intakeRouter); ///deleted
+
+app.use ("/api/v1", v1Router);
 
 // Catch 404 and forward to error handler
 app.use((req, res, next) => {
