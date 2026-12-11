@@ -22,7 +22,7 @@ const LABELS = {
     messagePlaceholder: "Describe the issue, street name, and locality...",
     submit: "Submit & Run AI Triage",
     submitting: "Analyzing with AI...",
-    resultTitle: "Request Logged & Triaged",
+    resultTitle: "Request Logged",
   },
   mt: {
     badge: "Kunsilli Lokali ta' Malta • Portal Pilota bl-AI",
@@ -43,7 +43,7 @@ const LABELS = {
     messagePlaceholder: "Iddeskrivi l-problema, l-isem tat-triq, u l-lokalità...",
     submit: "Ibgħat u Analizza bl-AI",
     submitting: "Qed janalizza bl-AI...",
-    resultTitle: "Talba Reġistrata u Analizzata",
+    resultTitle: "Talba Reġistrata",
   },
 };
 
@@ -78,7 +78,12 @@ export default function IntakePage() {
       const data = await res.json();
       if (!res.ok) throw new Error (data.error || "Failed to submit request");
 
-      setResult(data.case);
+	    //setResult(data.case);
+	    setResult ({
+		    ...data.case,
+		    "ack": data.ack,
+	    });
+
       setForm((prev) => ({ ...prev, citizen_name: "", contact: "", message: "" }));
     } catch (err) {
       setError(err.message);
@@ -263,9 +268,12 @@ export default function IntakePage() {
                 </div>
               </div>
             ) : (
-              <p className="text-sm text-amber-700">
-                Case saved, AI pending ({result.ai_status})
-              </p>
+		<div className="rounded-lg bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900">
+			<p>{result.ack}</p>
+			<p className="text-xs text-emerald-700 mt-2">
+      				Language detected: <strong>{result.language?.toUpperCase()}</strong>
+			</p>
+		</div>
             )}
           </div>
         )}

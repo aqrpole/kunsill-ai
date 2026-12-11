@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: kunsillAiPostgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kunsill_ai
+      POSTGRES_USER: kunsill_admin
+      POSTGRES_PASSWORD: kunsill_latent#27
+      TZ: Europe/Malta
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgData:/var/lib/postgresql/data
+      - ./backend/db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kunsill_admin -d kunsill_ai"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgData:

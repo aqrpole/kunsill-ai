@@ -1,5 +1,9 @@
+/* this takes care of AI services
+ */
+
 import { ai, AI_MODEL }   from "../config/ai.js";
 import { generateCaseId } from "../utils/idGenerator.js";
+import { detectLanguage } from "../utils/languageDetector.js";
 
 // Temporary in-memory store (next step: swap with PostgreSQL pgvector queries)
 const cases = [];
@@ -42,7 +46,15 @@ export async function ingestRequest({
   let aiTriage = null;
   let aiStatus = "processed";
 
+	//Deterministic language scoring (fast, capped to 300 chars, works offline)
+	const cleanMessage  = message.trim ();
+	const langDetection = detectLanguage (cleanMessage, {
+		maxChars: 300,
+		fallbackLang: "en",
+	});
   try {
+	  const replyLanguageName = langDetection.language === "mt" ? "Maltese" : "English";
+
     const completion = await ai.chat.completions.create({
       model: AI_MODEL,
       response_format: { type: "json_object" },
@@ -51,12 +63,11 @@ export async function ingestRequest({
           role: "system",
           content: `You triage citizen requests for Maltese Local Councils (Santa Lucija, Dingli, Swieqi, Fgura).
 Return ONLY valid JSON with keys:
-- language ("en" or "mt")
 - category ("infrastructure", "cleanliness", "traffic", "lighting", "other")
 - priority ("low", "medium", "high", "urgent")
 - summary (1 short English sentence)
 - external_dependency (null or external utility/agency name if needed)
-- draft_reply (polite acknowledgement in the citizen's language)`,
+- draft_reply (polite acknowledgement written strictly in ${replyLanguageName})`,
         },
         {
           role: "user",
@@ -70,6 +81,9 @@ Return ONLY valid JSON with keys:
     aiStatus = `pending_ai (${err.message})`;
   }
 
+	if (aiTriage)
+		aiTriage.language = langDetection.language;
+
 	const resolvedCouncil = council || "Santa Lucija";
 
 	const newCase = {
@@ -79,6 +93,8 @@ Return ONLY valid JSON with keys:
 		citizen_name: citizen_name || "Anonymous",
 		contact: contact || "Not provided",
 		message: message.trim(),
+		language: langDetection.language,
+		language_detection: langDetection,
 		external_ref,
 		status: "New",
 		assigned_to: null,
