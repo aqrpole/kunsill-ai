@@ -19,3 +19,9 @@ curl -X POST http://192.168.1.150:4000/api/v1/channels/web \
   -H "Content-Type: application/json" \
   -d '{"council":"Santa Lucija","citizenName":"Maria Borg","contact":"+35679001234","message":"Bonġu, il-bozza fit-triq ma ta
 ħdimx."}'
+
+
+# to run the normal sever backend
+`npm run dev`
+# for AI worker to run standalone
+`npm run worker:dev`
