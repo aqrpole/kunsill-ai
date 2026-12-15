@@ -8,6 +8,8 @@ import whatsappChannel  from "./channels/whatsapp.js";
 import messengerChannel from "./channels/messenger.js";
 import emailChannel     from "./channels/email.js";
 
+import triageRoutes     from "./triage.js";
+
 const router = Router();
 
 router.get ("/health", (req, res) => {
@@ -26,5 +28,7 @@ router.use("/channels/phone", phoneChannel);
 router.use("/channels/whatsapp", whatsappChannel);
 router.use("/channels/messenger", messengerChannel);
 router.use("/channels/email", emailChannel);
+
+router.use ("/triage", triageRoutes);
 
 export default router;
