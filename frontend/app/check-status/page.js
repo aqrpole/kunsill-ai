@@ -1,7 +1,16 @@
-export default function Page() {
+import { Suspense }      from "react";
+import CheckStatusClient from "@/components/checkStatus/checkStatusClient";
+
+export default function CheckStatusPage() {
   return (
-    <div className="p-6 text-slate-900">
-      <h1 className="text-xl font-semibold">Hello from check-status/page.js</h1>
-    </div>
+    <Suspense
+      fallback={
+        <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center text-sm text-slate-500">
+          Loading status tracker...
+        </div>
+      }
+    >
+      <CheckStatusClient />
+    </Suspense>
   );
 }
