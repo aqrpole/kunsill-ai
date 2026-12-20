@@ -1,0 +1,93 @@
+/* same as check status
+ * but for authenticated people
+ * to see hisory
+ */
+const dummyCaseHistory = {
+  id: "SLU-WB-2612150915-01K",
+  council: "Santa Lucija",
+  channel: "web",
+  status: "RESOLVED",
+  sentiment: "NEGATIVE",
+  category: "STREET_LIGHTING",
+  priority: "HIGH",
+  language: "EN",
+  createdAt: "2026-12-15 09:15",
+  citizenName: "Mario Borg",
+  contact: "+356 7922 4434 • mario.borg@maltamail.mt",
+  location: "Triq il-Knisja, Santa Lucija",
+  message:
+    "Two street lamps outside house #14 have been out since Sunday evening. Very dark near the pedestrian crossing.",
+  duplicateCount: 2,
+  duplicateParentId: "SLU-WB-2612141840-04C",
+  externalDependency: "Enemalta (8007 2224)",
+  aiTitle: "Kunsill AI — Grounded Triage & Duplicate Detection",
+  aiSummary:
+    "Street lighting outage on Triq il-Knisja matched 2 prior resident reports; flagged HIGH priority with Enemalta dependency.",
+  aiReply:
+    "Thank you for reporting the outage on Triq il-Knisja. Street lighting faults are dispatched by Enemalta (8007 2224). Your ticket has been linked to our active area report.",
+  citedSources: [
+    "Enemalta Street Lighting & Power Faults",
+    "Santa Lucija Escalation SOP v2",
+  ],
+  history: [
+    {
+      stepId: 1,
+      status: "NEW",
+      timestamp: "2026-12-15 09:15",
+      actor: "Mario Borg (Citizen • Web Form)",
+      title: "Ticket Submitted",
+      note: "Case created via bilingual public web portal in English.",
+    },
+    {
+      stepId: 2,
+      status: "AI_TRIAGED",
+      timestamp: "2026-12-15 09:15",
+      actor: "Kunsill AI (Ollama qwen2.5 + pgvector)",
+      title: "Auto-Classified & Deduplicated",
+      note: "Matched 2 similar cases (0.91 cosine similarity). Linked to parent SLU-WB-2612141840-04C and drafted Enemalta-cited response.",
+    },
+    {
+      stepId: 3,
+      status: "PENDING_REVIEW",
+      timestamp: "2026-12-15 09:16",
+      actor: "Deterministic Router",
+      title: "Queued for Council Staff",
+      note: "High-priority infrastructure fault requires staff verification before external escalation.",
+    },
+    {
+      stepId: 4,
+      status: "IN_PROGRESS",
+      timestamp: "2026-12-15 10:05",
+      actor: "Elena Vella (Council Officer)",
+      title: "Escalated to Enemalta",
+      note: "Approved AI reply to resident and logged Enemalta fault ticket #ENM-4412 covering all 3 linked resident reports.",
+    },
+    {
+      stepId: 5,
+      status: "RESOLVED",
+      timestamp: "2026-12-17 14:30",
+      actor: "Elena Vella (Council Officer)",
+      title: "Fault Repaired & Ticket Closed",
+      note: "Enemalta confirmed lamp ballast replacement on Triq il-Knisja. Citizen notified via SMS/email and case marked RESOLVED.",
+    },
+  ],
+};
+
+export async function fetchCaseHistory(ticketId) {
+  const cleanId = ticketId.trim().toUpperCase();
+
+  /* === SWITCH TO LIVE SQL API LATER: uncomment below and delete the dummy block ===
+  const res = await fetch(`/api/v1/cases/${encodeURIComponent(cleanId)}/history`, {
+    credentials: "include",
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Ticket ID not found");
+  return data.case || data;
+  ================================================================================= */
+
+  await new Promise((resolve) => setTimeout (resolve, 300)); //change to 1200 if want to see skleton loader
+  return {
+    ...dummyCaseHistory,
+    id: cleanId || dummyCaseHistory.id,
+  };
+}

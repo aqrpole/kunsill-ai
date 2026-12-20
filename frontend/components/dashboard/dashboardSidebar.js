@@ -2,19 +2,23 @@
 
 import Link from "next/link";
 import {
-  LayoutDashboard,
-  MapPin,
-  BarChart3,
-  Users,
-  Settings,
+	LayoutDashboard,
+	Ticket,
+	MapPin,
+	BarChart3,
+	History,
+	Users,
+	Settings,
 } from "lucide-react";
 
 export const DASHBOARD_NAV_ITEMS = [
-  { label: "Overview", href: "/dashboard/overview", icon: LayoutDashboard },
-  { label: "Map & Hotspot", href: "/dashboard/map-and-hotspot", icon: MapPin },
-  { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
-  { label: "Team", href: "/dashboard/team", icon: Users },
-  { label: "System", href: "/dashboard/system", icon: Settings },
+	{ label: "Overview", href: "/dashboard/overview", icon: LayoutDashboard },
+	{ label: "Tickets/Requests", href: "/dashboard/tickets-requests", icon: Ticket },
+	{ label: "Case History", href: "/dashboard/case-history", icon: History },
+	{ label: "Map & Hotspot", href: "/dashboard/map-and-hotspot", icon: MapPin },
+	{ label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
+	{ label: "Team", href: "/dashboard/team", icon: Users },
+	{ label: "System", href: "/dashboard/system", icon: Settings },
 ];
 
 export default function DashboardSidebar({ pathname, sidebarOpen }) {
