@@ -26,7 +26,7 @@ export default function DashboardLayout({ children }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="h-screen overflow-hidden flex flex-col bg-slate-50 text-slate-900">
       <header className="h-16 shrink-0 bg-white border-b border-slate-200 px-4 sm:px-5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <span className="text-sm font-bold tracking-wide text-blue-800 uppercase whitespace-nowrap">
@@ -70,7 +70,7 @@ export default function DashboardLayout({ children }) {
 
       <div className="flex-1 flex min-h-0">
         <DashboardSidebar pathname={pathname} sidebarOpen={sidebarOpen} />
-        <main className="flex-1 p-4 sm:p-6 min-w-0">{children}</main>
+	<main className="flex-1 overflow-y-auto p-4 sm:p-6 min-w-0">{children}</main>
       </div>
     </div>
   );

@@ -8,9 +8,10 @@ import { ArrowUpRight } from "lucide-react";
 import { CardWidgetSkeleton } from "./analyticsSkeleton";
 
 const PRIORITY_STYLES = {
-  HIGH: "bg-rose-100 text-rose-800",
-  MEDIUM: "bg-amber-100 text-amber-800",
-  LOW: "bg-emerald-100 text-emerald-800",
+	URGENT: "bg-red-600 text-white",
+	HIGH: "bg-rose-100 text-rose-800",
+	MEDIUM: "bg-amber-100 text-amber-800",
+	LOW: "bg-emerald-100 text-emerald-800",
 };
 
 export default function TopCasesCard({ cases, loading }) {

@@ -6,15 +6,16 @@ import {
   Copy,
   ArrowUp,
   CheckCircle2,
-  XCircle,
+  AlertTriangle,
 } from "lucide-react";
 import { commonStyles } from "../common/commonStyles";
+import { statusBadgeStyles } from "../common/appConfig";
 
 export default function StatusResultView({ caseData, onScrollToSearch }) {
   if (!caseData) return null;
 
   const isNegative =
-    caseData.sentiment === "NEGATIVE" || caseData.status === "REJECTED";
+    caseData.sentiment === "NEGATIVE" || caseData.status === "ESCALATE";
 
   return (
     <section className="min-h-screen border-t border-slate-200 bg-white py-14 px-4">
@@ -32,10 +33,14 @@ export default function StatusResultView({ caseData, onScrollToSearch }) {
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-                isNegative ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"
+                statusBadgeStyles[caseData.status] || "bg-slate-100 text-slate-700"
               }`}
             >
-              {isNegative ? <XCircle className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
+              {isNegative ? (
+                <AlertTriangle className="h-3.5 w-3.5" />
+              ) : (
+                <CheckCircle2 className="h-3.5 w-3.5" />
+              )}
               {caseData.status}
             </span>
             <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
@@ -70,8 +75,9 @@ export default function StatusResultView({ caseData, onScrollToSearch }) {
           </div>
         </div>
 
+        {/* Stage 1: AI Response (citations intentionally omitted on public view) */}
         <div className="rounded-xl border border-blue-200 bg-blue-50/40 p-5 space-y-2.5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-blue-900">
               <Sparkles className="h-4 w-4 text-blue-700" />
               {caseData.aiTitle}
@@ -82,15 +88,13 @@ export default function StatusResultView({ caseData, onScrollToSearch }) {
               </span>
             )}
           </div>
-          <p className="text-xs text-slate-600"><strong>Summary:</strong> {caseData.aiSummary}</p>
+          <p className="text-xs text-slate-600">
+            <strong>Summary:</strong> {caseData.aiSummary}
+          </p>
           <p className="text-sm leading-relaxed text-slate-800">{caseData.aiReply}</p>
-          {caseData.citedSources?.length > 0 && (
-            <p className="text-xs text-blue-800">
-              <strong>Sources:</strong> {caseData.citedSources.join(", ")}
-            </p>
-          )}
         </div>
 
+        {/* Stage 2: Latest Staff Update */}
         <div
           className={`rounded-xl border p-5 space-y-2 ${
             isNegative ? "border-rose-200 bg-rose-50/60" : "border-emerald-200 bg-emerald-50/60"

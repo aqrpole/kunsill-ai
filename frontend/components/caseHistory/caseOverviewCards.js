@@ -1,9 +1,10 @@
 "use client";
 
-import { Sparkles, Copy, CheckCircle2, XCircle, MapPin } from "lucide-react";
+import { Sparkles, Copy, CheckCircle2, AlertTriangle, MapPin } from "lucide-react";
+import { statusBadgeStyles }                                   from "../common/appConfig";
 
 export default function CaseOverviewCards({ caseData }) {
-  const isRejected = caseData.status === "REJECTED";
+	const isEscalated = caseData.status === "ESCALATE";
 
   return (
     <div className="space-y-5">
@@ -19,14 +20,14 @@ export default function CaseOverviewCards({ caseData }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-                isRejected ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"
-              }`}
-            >
-              {isRejected ? <XCircle className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
-              {caseData.status}
-            </span>
+	    <span
+	      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+		  statusBadgeStyles[caseData.status] || "bg-slate-100 text-slate-700"
+	      }`}
+	    >
+	      {isEscalated ? <AlertTriangle className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
+	      {caseData.status}
+	    </span>
             <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
               {caseData.category} • {caseData.priority}
             </span>

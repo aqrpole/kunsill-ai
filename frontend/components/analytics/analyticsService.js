@@ -86,11 +86,11 @@ export async function fetchTopCases(filters) {
   // return getAggregatedMetric("top-cases", filters);
   await wait(800);
   const cases = [
-    { id: "SLU-WB-2612200910-01K", council: "Santa Lucija", priority: "HIGH", category: "Street Lights", status: "PENDING_REVIEW", createdAt: "2026-12-20", summary: "Full street lighting outage near Triq il-Knisja (4 duplicates)." },
+    { id: "SLU-WB-2612200910-01K", council: "Santa Lucija", priority: "HIGH", category: "Street Lights", status: "ESCALATE", createdAt: "2026-12-20", summary: "Full street lighting outage near Triq il-Knisja (4 duplicates)." },
     { id: "FGR-WK-2612191645-04M", council: "Fgura", priority: "MEDIUM", category: "Roads & Potholes", status: "IN_PROGRESS", createdAt: "2026-12-19", summary: "Deep pothole after rain outside primary school crossing." },
     { id: "SWQ-PH-2612191120-02B", council: "Swieqi", priority: "LOW", category: "Waste & Bins", status: "AI_SOLUTION", createdAt: "2026-12-19", summary: "Resident requested organic waste collection schedule." },
   ];
-  const rank = { HIGH: 1, MEDIUM: 2, LOW: 3 };
+	const rank = { URGENT: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
   return cases
     .sort((a, b) => rank[a.priority] - rank[b.priority] || b.createdAt.localeCompare(a.createdAt))
     .slice(0, 3);

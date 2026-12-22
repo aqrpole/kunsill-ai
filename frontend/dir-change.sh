@@ -1,7 +1,6 @@
-cat <<'EOF' > app/dashboard/page.js
-import { redirect } from "next/navigation";
+cd ~/kunsill-ai/frontend
+sed -i 's/PENDING_REVIEW/ESCALATE/g' components/analytics/analyticsService.js
 
-export default function DashboardIndexPage() {
-  redirect("/dashboard/overview");
-}
-EOF
+# Verify zero old statuses and zero public citations remain
+grep -rn "PENDING_REVIEW\|AI_TRIAGED" app/ components/ || echo "Clean: no old statuses found"
+grep -rn "citedSources" components/checkStatus/ || echo "Clean: no citations in public check-status"

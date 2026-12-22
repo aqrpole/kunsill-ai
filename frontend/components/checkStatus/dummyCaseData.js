@@ -9,6 +9,7 @@ export function maskPersonalInfo(value = "") {
     : `${value.slice(0, 2)}${"*".repeat(Math.min(value.length - 4, 6))}${value.slice(-2)}`;
 }
 
+// Public endpoint records intentionally exclude citedSources (dashboard-only)
 const dummyPositiveCase = {
   id: "SLU-WB-2612150915-01A",
   council: "Santa Lucija",
@@ -28,7 +29,6 @@ const dummyPositiveCase = {
   aiTitle: "Kunsill AI — Grounded Schedule Response",
   aiSummary: "Resident thanked council and asked for Santa Lucija organic waste collection days.",
   aiReply: "Organic waste in Santa Lucija is collected every Monday, Wednesday, and Friday morning. Please place the white bag outside before 07:00.",
-  citedSources: ["Santa Lucija Door-to-Door Waste Collection"],
   staffTitle: "Council Staff Confirmation",
   staffNote: "Approved and closed. Happy to help — let us know if you need bulky refuse booking.",
 };
@@ -37,7 +37,7 @@ const dummyNegativeCase = {
   id: "SLU-WB-2612151040-09Z",
   council: "Santa Lucija",
   channel: "walkin",
-  status: "REJECTED",
+  status: "ESCALATE",
   sentiment: "NEGATIVE",
   category: "STREET_LIGHTING",
   priority: "HIGH",
@@ -52,15 +52,15 @@ const dummyNegativeCase = {
   aiTitle: "Kunsill AI — External Agency Triage & Duplicate Flag",
   aiSummary: "Urgent street lighting outage matching 4 prior resident reports on Triq il-Knisja; requires Enemalta dispatch.",
   aiReply: "We sincerely apologize for the delay. Street lighting faults are handled directly by Enemalta 24/7 on 8007 2224. Your report has been linked to the active area outage ticket.",
-  citedSources: ["Enemalta Street Lighting & Power Faults"],
-  staffTitle: "Staff Rejection / Redirect Notice",
-  staffNote: "Case rejected at council level (out of council jurisdiction & duplicate of SLU-WB-2612131820-02C). Escalated to Enemalta fault reference #ENM-4412.",
+  staffTitle: "Staff Escalation Update",
+  staffNote: "Escalated to supervisor and linked to parent SLU-WB-2612131820-02C. Enemalta fault reference #ENM-4412 logged.",
 };
 
 export async function fetchCaseStatus(ticketId) {
   const cleanId = ticketId.trim().toUpperCase();
 
   /* === SWITCH TO LIVE API LATER: uncomment below and delete the dummy block ===
+  // Backend public route must strip PII and exclude citedSources
   const res = await fetch(`/api/v1/cases/${encodeURIComponent(cleanId)}`);
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Ticket ID not found");

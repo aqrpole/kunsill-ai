@@ -1,21 +1,23 @@
 "use client";
 
 import {
-  Inbox,
-  Sparkles,
-  Clock,
-  Wrench,
-  CheckCircle2,
-  XCircle,
+	Inbox,
+	Clock,
+	Sparkles,
+	Wrench,
+	AlertTriangle,
+	CheckCircle2,
+	CheckCheck,
 } from "lucide-react";
 
 const STATUS_STYLE = {
-  NEW: { badge: "bg-slate-100 text-slate-800", dot: "bg-slate-600", icon: Inbox },
-  AI_TRIAGED: { badge: "bg-blue-100 text-blue-800", dot: "bg-blue-700", icon: Sparkles },
-  PENDING_REVIEW: { badge: "bg-amber-100 text-amber-900", dot: "bg-amber-500", icon: Clock },
-  IN_PROGRESS: { badge: "bg-sky-100 text-sky-900", dot: "bg-sky-600", icon: Wrench },
-  RESOLVED: { badge: "bg-emerald-100 text-emerald-900", dot: "bg-emerald-600", icon: CheckCircle2 },
-  REJECTED: { badge: "bg-rose-100 text-rose-900", dot: "bg-rose-600", icon: XCircle },
+	NEW: { badge: "bg-slate-100 text-slate-800", dot: "bg-slate-600", icon: Inbox },
+	AI_PENDING: { badge: "bg-indigo-100 text-indigo-800", dot: "bg-indigo-600", icon: Clock },
+	AI_SOLUTION: { badge: "bg-blue-100 text-blue-800", dot: "bg-blue-700", icon: Sparkles },
+	IN_PROGRESS: { badge: "bg-sky-100 text-sky-900", dot: "bg-sky-600", icon: Wrench },
+	ESCALATE: { badge: "bg-rose-100 text-rose-900", dot: "bg-rose-600", icon: AlertTriangle },
+	RESOLVED: { badge: "bg-emerald-100 text-emerald-900", dot: "bg-emerald-600", icon: CheckCircle2 },
+	CLOSED: { badge: "bg-slate-200 text-slate-700", dot: "bg-slate-700", icon: CheckCheck },
 };
 
 export default function CaseTimelineCard({ history = [] }) {
@@ -23,7 +25,7 @@ export default function CaseTimelineCard({ history = [] }) {
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-5">
         <h4 className="text-sm font-bold text-slate-900">
-          Complete Status History (New → Resolved)
+          Complete Status History (New → Closed)
         </h4>
         <span className="text-xs text-slate-400">{history.length} events logged</span>
       </div>

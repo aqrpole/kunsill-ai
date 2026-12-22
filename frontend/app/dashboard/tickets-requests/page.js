@@ -16,16 +16,16 @@ import EscalateModal from "@/components/tickets/escalateModal";
 
 export default function TicketsRequestsPage() {
   const [claimedTickets, setClaimedTickets] = useState([]);
-  const [claiming, setClaiming] = useState(false);
+  const [claimingState, setClaimingState] = useState({ target: null, count: 0 });
   const [busyId, setBusyId] = useState("");
   const [escalateTarget, setEscalateTarget] = useState(null);
 
-  async function handleClaim(requestedCount) {
+  async function handleClaim(requestedCount, target) {
     const remaining = staffConfig.maxClaimLimit - claimedTickets.length;
     const countToClaim = Math.min(requestedCount, remaining);
     if (countToClaim <= 0) return;
 
-    setClaiming(true);
+    setClaimingState({ target, count: countToClaim });
     try {
       const existingIds = claimedTickets.map((t) => t.id);
       const newlyClaimed = await claimTicketsAsync(
@@ -38,7 +38,7 @@ export default function TicketsRequestsPage() {
     } catch (err) {
       toast.error(err.message || "Could not claim tickets.");
     } finally {
-      setClaiming(false);
+      setClaimingState({ target: null, count: 0 });
     }
   }
 
@@ -56,17 +56,32 @@ export default function TicketsRequestsPage() {
     );
   }
 
+  function handleCopyAiDraft(ticketId) {
+    setClaimedTickets((prev) =>
+      prev.map((t) =>
+        t.id === ticketId && t.aiSolution ? { ...t, staffNote: t.aiSolution } : t
+      )
+    );
+    toast.info("AI draft copied into Staff Response.");
+  }
+
   async function handleSubmitTicket(ticket) {
-    const nextStatus = nextStatusMap[ticket.status] || "RESOLVED";
+    if (!ticket.staffNote?.trim()) {
+      toast.error("Please enter a staff response before submitting.");
+      return;
+    }
+    const nextStatus = nextStatusMap[ticket.status] || "CLOSED";
     setBusyId(ticket.id);
     try {
       await submitTicketNextStatus(ticket, nextStatus);
-      if (nextStatus === "RESOLVED") {
+      if (nextStatus === "CLOSED") {
         setClaimedTickets((prev) => prev.filter((t) => t.id !== ticket.id));
-        toast.success(`${ticket.id} marked RESOLVED and closed.`);
+        toast.success(`${ticket.id} marked CLOSED and removed from active queue.`);
       } else {
         setClaimedTickets((prev) =>
-          prev.map((t) => (t.id === ticket.id ? { ...t, status: nextStatus } : t))
+          prev.map((t) =>
+            t.id === ticket.id ? { ...t, status: nextStatus, staffNote: "" } : t
+          )
         );
         toast.success(`${ticket.id} moved to ${nextStatus}.`);
       }
@@ -80,8 +95,10 @@ export default function TicketsRequestsPage() {
     setBusyId(ticketId);
     try {
       await escalateTicketAsync(ticketId, feedback);
-      setClaimedTickets((prev) => prev.filter((t) => t.id !== ticketId));
-      toast.warning(`${ticketId} escalated with feedback.`);
+      setClaimedTickets((prev) =>
+        prev.map((t) => (t.id === ticketId ? { ...t, status: "ESCALATE" } : t))
+      );
+      toast.warning(`${ticketId} moved to ESCALATE with feedback.`);
     } finally {
       setBusyId("");
     }
@@ -102,13 +119,15 @@ export default function TicketsRequestsPage() {
     <div className="space-y-5">
       <TicketsHeaderBar
         claimedCount={claimedTickets.length}
-        claiming={claiming}
+        claimingTarget={claimingState.target}
         onClaim={handleClaim}
       />
 
-      {claiming && claimedTickets.length === 0 && <TicketsSkeleton rows={3} />}
+      {claimingState.target && claimedTickets.length === 0 && (
+        <TicketsSkeleton rows={claimingState.count || 2} />
+      )}
 
-      {!claiming && claimedTickets.length === 0 && (
+      {!claimingState.target && claimedTickets.length === 0 && (
         <div className="rounded-xl border-2 border-dashed border-slate-200 bg-white p-12 text-center">
           <p className="text-sm font-semibold text-slate-700">No tickets currently claimed</p>
           <p className="mt-1 text-xs text-slate-500">
@@ -124,6 +143,7 @@ export default function TicketsRequestsPage() {
             ticket={ticket}
             busy={busyId === ticket.id}
             onFieldChange={handleFieldChange}
+            onCopyAiDraft={handleCopyAiDraft}
             onSubmit={handleSubmitTicket}
             onEscalateClick={setEscalateTarget}
             onReassign={handleReassign}

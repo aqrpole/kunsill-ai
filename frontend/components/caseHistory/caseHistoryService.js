@@ -6,7 +6,7 @@ const dummyCaseHistory = {
   id: "SLU-WB-2612150915-01K",
   council: "Santa Lucija",
   channel: "web",
-  status: "RESOLVED",
+  status: "CLOSED",
   sentiment: "NEGATIVE",
   category: "STREET_LIGHTING",
   priority: "HIGH",
@@ -40,35 +40,51 @@ const dummyCaseHistory = {
     },
     {
       stepId: 2,
-      status: "AI_TRIAGED",
+      status: "AI_PENDING",
       timestamp: "2026-12-15 09:15",
-      actor: "Kunsill AI (Ollama qwen2.5 + pgvector)",
-      title: "Auto-Classified & Deduplicated",
-      note: "Matched 2 similar cases (0.91 cosine similarity). Linked to parent SLU-WB-2612141840-04C and drafted Enemalta-cited response.",
+      actor: "Ingestion Queue",
+      title: "Queued for Local AI Triage",
+      note: "Embedding job scheduled on pgvector worker.",
     },
     {
       stepId: 3,
-      status: "PENDING_REVIEW",
+      status: "AI_SOLUTION",
       timestamp: "2026-12-15 09:16",
-      actor: "Deterministic Router",
-      title: "Queued for Council Staff",
-      note: "High-priority infrastructure fault requires staff verification before external escalation.",
+      actor: "Kunsill AI (Ollama + pgvector)",
+      title: "AI Solution & Citations Ready",
+      note: "Matched 2 similar cases (0.91 similarity). Linked to parent SLU-WB-2612141840-04C and drafted Enemalta-cited response.",
     },
     {
       stepId: 4,
       status: "IN_PROGRESS",
       timestamp: "2026-12-15 10:05",
       actor: "Elena Vella (Council Officer)",
-      title: "Escalated to Enemalta",
-      note: "Approved AI reply to resident and logged Enemalta fault ticket #ENM-4412 covering all 3 linked resident reports.",
+      title: "Staff Review & Enemalta Dispatch",
+      note: "Verified AI draft and logged Enemalta fault ticket #ENM-4412 covering all 3 linked resident reports.",
     },
     {
       stepId: 5,
+      status: "ESCALATE",
+      timestamp: "2026-12-16 09:20",
+      actor: "Elena Vella (Council Officer)",
+      title: "Escalated for Urgent SLA Follow-up",
+      note: "Lights still out past 24 hours; escalated to Executive Secretary and Enemalta area supervisor.",
+    },
+    {
+      stepId: 6,
       status: "RESOLVED",
       timestamp: "2026-12-17 14:30",
+      actor: "Enemalta & Council Officer",
+      title: "Fault Repaired",
+      note: "Enemalta replaced lamp ballast on Triq il-Knisja and confirmed street lights operational.",
+    },
+    {
+      stepId: 7,
+      status: "CLOSED",
+      timestamp: "2026-12-18 09:00",
       actor: "Elena Vella (Council Officer)",
-      title: "Fault Repaired & Ticket Closed",
-      note: "Enemalta confirmed lamp ballast replacement on Triq il-Knisja. Citizen notified via SMS/email and case marked RESOLVED.",
+      title: "Case Confirmed & Closed",
+      note: "Citizen notified with final update and case permanently archived.",
     },
   ],
 };
@@ -85,9 +101,6 @@ export async function fetchCaseHistory(ticketId) {
   return data.case || data;
   ================================================================================= */
 
-  await new Promise((resolve) => setTimeout (resolve, 300)); //change to 1200 if want to see skleton loader
-  return {
-    ...dummyCaseHistory,
-    id: cleanId || dummyCaseHistory.id,
-  };
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  return { ...dummyCaseHistory, id: cleanId || dummyCaseHistory.id };
 }
