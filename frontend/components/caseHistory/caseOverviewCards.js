@@ -1,10 +1,11 @@
 "use client";
 
 import { Sparkles, Copy, CheckCircle2, AlertTriangle, MapPin } from "lucide-react";
-import { statusBadgeStyles }                                   from "../common/appConfig";
+import { statusBadgeStyles } from "../common/appConfig";
+import AttachmentRow from "../attachments/attachmentRow";
 
 export default function CaseOverviewCards({ caseData }) {
-	const isEscalated = caseData.status === "ESCALATE";
+  const isEscalated = caseData.status === "ESCALATE";
 
   return (
     <div className="space-y-5">
@@ -14,20 +15,18 @@ export default function CaseOverviewCards({ caseData }) {
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               {caseData.council} Council • {caseData.channel.toUpperCase()} • {caseData.createdAt}
             </p>
-            <h3 className="mt-1 text-xl font-bold font-mono text-slate-900">
-              {caseData.id}
-            </h3>
+            <h3 className="mt-1 text-xl font-bold font-mono text-slate-900">{caseData.id}</h3>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-	    <span
-	      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-		  statusBadgeStyles[caseData.status] || "bg-slate-100 text-slate-700"
-	      }`}
-	    >
-	      {isEscalated ? <AlertTriangle className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
-	      {caseData.status}
-	    </span>
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+                statusBadgeStyles[caseData.status] || "bg-slate-100 text-slate-700"
+              }`}
+            >
+              {isEscalated ? <AlertTriangle className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
+              {caseData.status}
+            </span>
             <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
               {caseData.category} • {caseData.priority}
             </span>
@@ -65,6 +64,8 @@ export default function CaseOverviewCards({ caseData }) {
             <p className="mt-1 text-slate-700">{caseData.message}</p>
           </div>
         </div>
+
+        <AttachmentRow attachments={caseData.attachments} />
       </div>
 
       <div className="rounded-xl border border-blue-200 bg-blue-50/40 p-5 space-y-2.5">
@@ -79,14 +80,10 @@ export default function CaseOverviewCards({ caseData }) {
             </span>
           )}
         </div>
-        <p className="text-xs text-slate-600">
-          <strong>Summary:</strong> {caseData.aiSummary}
-        </p>
+        <p className="text-xs text-slate-600"><strong>Summary:</strong> {caseData.aiSummary}</p>
         <p className="text-sm leading-relaxed text-slate-800">{caseData.aiReply}</p>
         {caseData.citedSources?.length > 0 && (
-          <p className="text-xs text-blue-800">
-            <strong>Sources:</strong> {caseData.citedSources.join(", ")}
-          </p>
+          <p className="text-xs text-blue-800"><strong>Sources:</strong> {caseData.citedSources.join(", ")}</p>
         )}
       </div>
     </div>

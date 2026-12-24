@@ -29,6 +29,11 @@ const dummyCaseHistory = {
     "Enemalta Street Lighting & Power Faults",
     "Santa Lucija Escalation SOP v2",
   ],
+	attachments: [
+		{ id: "att-h1", type: "photo", shortLabel: "Photo (lamp.jpg)", fileName: "lamp.jpg", blobName: "slu/2026/12/SLU-WB-2612150915-01K/att-h1.jpg" },
+		{ id: "att-h2", type: "voice", shortLabel: "Voice (0:18)", fileName: "voice-note.ogg", blobName: "slu/2026/12/SLU-WB-2612150915-01K/att-h2.ogg" },
+		{ id: "att-h3", type: "location", shortLabel: "Location Pin", label: "Triq il-Knisja #14, Santa Lucija", lat: 35.8626, lng: 14.5074, blobName: "slu/2026/12/SLU-WB-2612150915-01K/loc.json" },
+	],
   history: [
     {
       stepId: 1,

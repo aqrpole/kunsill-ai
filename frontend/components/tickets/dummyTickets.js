@@ -7,14 +7,15 @@ export const dummyTicketPool = [
     priority: "LOW",
     department: "Waste Management",
     createdAt: "2026-12-20 08:10",
-    citizenMessage:
-      "Our organic waste bin cracked after collection on Triq il-Knisja #8. How do I request a replacement?",
+    citizenMessage: "Our organic waste bin cracked after collection on Triq il-Knisja #8. How do I request a replacement?",
     duplicateCount: 0,
     duplicateParentId: null,
     externalDependency: null,
     aiSummary: "AI triage still pending (queue timeout fallback). Manual clerk review requested.",
     aiSolution: "",
     citedSources: [],
+    attachments: [],
+    previousRound: null,
   },
   {
     id: "SLU-WK-2612200845-02B",
@@ -24,15 +25,19 @@ export const dummyTicketPool = [
     priority: "HIGH",
     department: "Street Lighting",
     createdAt: "2026-12-20 08:45",
-    citizenMessage:
-      "Two street lamps outside the playground have been out for three nights. Very dark for families.",
+    citizenMessage: "Two street lamps outside the playground have been out for three nights. Very dark for families.",
     duplicateCount: 3,
     duplicateParentId: "SLU-WB-2612181900-02C",
     externalDependency: "Enemalta (8007 2224)",
     aiSummary: "Street lighting outage matched 3 prior reports; external Enemalta dispatch required.",
-    aiSolution:
-      "Street lighting faults are dispatched directly by Enemalta 24/7 on 8007 2224. Your ticket has been linked to the active area outage report.",
+    aiSolution: "Street lighting faults are dispatched directly by Enemalta 24/7 on 8007 2224. Your ticket has been linked to the active area outage report.",
     citedSources: ["Enemalta Street Lighting & Power Faults", "Santa Lucija Escalation SOP v2"],
+    attachments: [
+      { id: "att-1", type: "photo", shortLabel: "Photo", fileName: "dark-playground.jpg", blobName: "slu/2026/12/SLU-WK-2612200845-02B/att-1.jpg" },
+      { id: "att-2", type: "voice", shortLabel: "Voice (0:24)", fileName: "whatsapp-audio.ogg", blobName: "slu/2026/12/SLU-WK-2612200845-02B/att-2.ogg" },
+      { id: "att-3", type: "location", shortLabel: "Location", label: "Playground, Triq il-Knisja", lat: 35.8626, lng: 14.5074, blobName: "slu/2026/12/SLU-WK-2612200845-02B/loc.json" },
+    ],
+    previousRound: null,
   },
   {
     id: "SLU-PH-2612191730-03C",
@@ -42,15 +47,17 @@ export const dummyTicketPool = [
     priority: "MEDIUM",
     department: "Roads & Infrastructure",
     createdAt: "2026-12-19 17:30",
-    citizenMessage:
-      "Deep pothole right next to the bus stop splashes rainwater onto pedestrians.",
+    citizenMessage: "Deep pothole right next to the bus stop splashes rainwater onto pedestrians.",
     duplicateCount: 1,
     duplicateParentId: "SLU-WB-2612190910-08A",
     externalDependency: "Infrastructure Malta (if arterial road)",
     aiSummary: "Pothole hazard near bus stop; road contractor inspection recommended.",
-    aiSolution:
-      "Thank you for reporting this pothole. Our Roads & Infrastructure officer is verifying whether the lane falls under council maintenance or Infrastructure Malta.",
-    citedSources: ["Local Council Road Maintenance Matrix 2026", "Bus Stop Safety Guidelines"],
+    aiSolution: "Thank you for reporting this pothole. Our Roads & Infrastructure officer is verifying maintenance responsibility.",
+    citedSources: ["Local Council Road Maintenance Matrix 2026"],
+    attachments: [
+      { id: "att-4", type: "video", shortLabel: "Video (0:11)", fileName: "pothole-clip.mp4", blobName: "slu/2026/12/SLU-PH-2612191730-03C/att-4.mp4" },
+    ],
+    previousRound: null,
   },
   {
     id: "SLU-WB-2612191420-04D",
@@ -60,15 +67,25 @@ export const dummyTicketPool = [
     priority: "URGENT",
     department: "Enemalta Liaison",
     createdAt: "2026-12-19 14:20",
-    citizenMessage:
-      "Exposed flickering cable on the feeder pillar returned after last week's temporary repair.",
+    citizenMessage: "Exposed flickering cable on the feeder pillar returned after last week's temporary repair.",
     duplicateCount: 2,
     duplicateParentId: "SLU-WK-2612151110-01D",
     externalDependency: "Enemalta Emergency (8007 2224)",
-    aiSummary: "Repeat electrical safety hazard flagged for immediate supervisor & Enemalta escalation.",
-    aiSolution:
-      "For your safety, please keep clear of the feeder pillar. This urgent case has been escalated to our Executive Secretary and Enemalta emergency unit.",
+    aiSummary: "Repeat electrical safety hazard escalated by citizen after prior resolution.",
+    aiSolution: "For your safety, keep clear of the feeder pillar. This urgent case has been prioritized with Enemalta emergency unit.",
     citedSources: ["Enemalta Emergency Safety Bulletin", "Repeat Fault Escalation Policy"],
+    attachments: [
+      { id: "att-5", type: "photo", shortLabel: "Photo", fileName: "pillar-spark.jpg", blobName: "slu/2026/12/SLU-WB-2612191420-04D/att-5.jpg" },
+    ],
+    previousRound: {
+      lastReplyBy: "Mark Borg",
+      lastReplyAt: "2026-12-18 15:40",
+      escalatedAt: "2026-12-19 14:15",
+      citizenFeedback: "Ticket was marked resolved yesterday, but the pillar cover is still loose and sparking in the rain!",
+      previousMessage: "Feeder pillar door is hanging open near Triq il-Gardan.",
+      previousAiReply: "Electrical enclosure faults are handled by Enemalta on 8007 2224.",
+      previousStaffReply: "Contractor inspected the area and confirmed the pillar was closed. Marked resolved.",
+    },
   },
   {
     id: "SLU-WB-2612181105-05E",
@@ -78,14 +95,14 @@ export const dummyTicketPool = [
     priority: "LOW",
     department: "General Council",
     createdAt: "2026-12-18 11:05",
-    citizenMessage:
-      "Thank you for confirming my bulky refuse pickup! Can you confirm I can close this request?",
+    citizenMessage: "Thank you for confirming my bulky refuse pickup! Can you confirm I can close this request?",
     duplicateCount: 0,
     duplicateParentId: null,
     externalDependency: null,
     aiSummary: "Bulky refuse pickup completed; resident awaiting final case closure.",
-    aiSolution:
-      "Glad we could help! Your bulky refuse collection for Triq l-Istazzjon has been completed and this ticket is ready to be marked CLOSED.",
+    aiSolution: "Glad we could help! Your bulky refuse collection has been completed and this ticket is ready to be marked CLOSED.",
     citedSources: ["Santa Lucija Bulky Refuse Booking Guide"],
+    attachments: [],
+    previousRound: null,
   },
 ];

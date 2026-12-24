@@ -9,66 +9,92 @@ export function maskPersonalInfo(value = "") {
     : `${value.slice(0, 2)}${"*".repeat(Math.min(value.length - 4, 6))}${value.slice(-2)}`;
 }
 
-// Public endpoint records intentionally exclude citedSources (dashboard-only)
-const dummyPositiveCase = {
+const dummyFirstResolvedCase = {
   id: "SLU-WB-2612150915-01A",
   council: "Santa Lucija",
   channel: "web",
   status: "RESOLVED",
+  escalationCount: 0,
   sentiment: "POSITIVE",
   category: "WASTE_COLLECTION",
   priority: "LOW",
-  language: "EN",
   createdAt: "2026-12-15 09:15",
   citizenName: "M**** B***",
   contact: "+356 79** **34",
-  message: "Thank you for the quick bin replacement last week! Could you confirm organic waste collection days?",
+  // Demo-only fields for local modal verification (verified server-side in prod)
+  demoVerifyPhone: "+35679224434",
+  demoVerifyEmail: "mario.borg@maltamail.mt",
+  message: "Could you confirm organic waste collection days and replace our cracked white bin?",
   duplicateCount: 0,
   duplicateParentId: null,
   externalDependency: null,
   aiTitle: "Kunsill AI — Grounded Schedule Response",
-  aiSummary: "Resident thanked council and asked for Santa Lucija organic waste collection days.",
-  aiReply: "Organic waste in Santa Lucija is collected every Monday, Wednesday, and Friday morning. Please place the white bag outside before 07:00.",
+  aiSummary: "Resident asked for Santa Lucija organic waste days and bin replacement.",
+  aiReply: "Organic waste in Santa Lucija is collected Monday, Wednesday, and Friday before 07:00.",
   staffTitle: "Council Staff Confirmation",
-  staffNote: "Approved and closed. Happy to help — let us know if you need bulky refuse booking.",
+  staffNote: "Approved and marked resolved. Replacement bin delivery scheduled for next collection round.",
 };
 
-const dummyNegativeCase = {
+const dummyRepeatResolvedCase = {
   id: "SLU-WB-2612151040-09Z",
   council: "Santa Lucija",
   channel: "walkin",
-  status: "ESCALATE",
+  status: "RESOLVED",
+  escalationCount: 1,
   sentiment: "NEGATIVE",
   category: "STREET_LIGHTING",
   priority: "HIGH",
-  language: "EN",
   createdAt: "2026-12-15 10:40",
   citizenName: "J**** C*****",
   contact: "jo****@maltamail.mt",
-  message: "Third night without street lights on Triq il-Knisja. Completely dark and unsafe, nothing is being done!",
+  demoVerifyPhone: "+35699112233",
+  demoVerifyEmail: "john.camilleri@maltamail.mt",
+  message: "Third night without street lights on Triq il-Knisja.",
   duplicateCount: 4,
   duplicateParentId: "SLU-WB-2612131820-02C",
   externalDependency: "Enemalta (8007 2224)",
   aiTitle: "Kunsill AI — External Agency Triage & Duplicate Flag",
-  aiSummary: "Urgent street lighting outage matching 4 prior resident reports on Triq il-Knisja; requires Enemalta dispatch.",
-  aiReply: "We sincerely apologize for the delay. Street lighting faults are handled directly by Enemalta 24/7 on 8007 2224. Your report has been linked to the active area outage ticket.",
-  staffTitle: "Staff Escalation Update",
-  staffNote: "Escalated to supervisor and linked to parent SLU-WB-2612131820-02C. Enemalta fault reference #ENM-4412 logged.",
+  aiSummary: "Urgent street lighting outage matching 4 prior resident reports on Triq il-Knisja.",
+  aiReply: "Street lighting faults are handled directly by Enemalta 24/7 on 8007 2224.",
+  staffTitle: "Follow-up Review Update",
+  staffNote: "Re-checked after your previous escalation. Enemalta ticket #ENM-4412 confirmed ballast repaired.",
 };
 
 export async function fetchCaseStatus(ticketId) {
   const cleanId = ticketId.trim().toUpperCase();
 
-  /* === SWITCH TO LIVE API LATER: uncomment below and delete the dummy block ===
-  // Backend public route must strip PII and exclude citedSources
+  /* === LIVE PUBLIC API (strips PII, excludes citedSources & raw attachments) ===
   const res = await fetch(`/api/v1/cases/${encodeURIComponent(cleanId)}`);
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Ticket ID not found");
-  const c = data.case || data;
-  return { ...c, citizenName: maskPersonalInfo(c.citizen_name), contact: maskPersonalInfo(c.contact) };
-  ============================================================================= */
+  return data.case || data;
+  ============================================================================== */
 
   await new Promise((resolve) => setTimeout(resolve, 350));
-  const randomDummy = Math.random() < 0.5 ? dummyPositiveCase : dummyNegativeCase;
-  return { ...randomDummy, id: cleanId || randomDummy.id };
+  const picked = cleanId.endsWith("2") || Math.random() < 0.5 ? dummyFirstResolvedCase : dummyRepeatResolvedCase;
+  return { ...picked, id: cleanId || picked.id };
+}
+
+export async function submitCitizenEscalation({ ticketId, verificationInput, feedback, caseData }) {
+  /* === LIVE ESCALATION API (backend verifies phone/email against ticket record) ===
+  const res = await fetch(`/api/v1/cases/${encodeURIComponent(ticketId)}/escalate`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ verificationInput, feedback }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Verification failed");
+  return data;
+  ================================================================================= */
+
+  await new Promise((resolve) => setTimeout(resolve, 350));
+  const cleaned = verificationInput.trim().toLowerCase().replace(/\s+/g, "");
+  const phone = (caseData.demoVerifyPhone || "").toLowerCase();
+  const email = (caseData.demoVerifyEmail || "").toLowerCase();
+  const matches = cleaned === email || cleaned === phone || (cleaned.length >= 4 && phone.endsWith(cleaned));
+
+  if (!matches) {
+    throw new Error("Phone number or email does not match this ticket. (Demo: 4434 or mario.borg@maltamail.mt)");
+  }
+  return { ticketId, status: "ESCALATE", escalationCount: (caseData.escalationCount || 0) + 1 };
 }
