@@ -10,6 +10,9 @@ import emailChannel     from "./channels/email.js";
 
 import triageRoutes     from "./triage.js";
 
+import authRoutes       from "./auth.js";
+import alertRoutes      from "./alerts.js";
+
 const router = Router();
 
 router.get ("/health", (req, res) => {
@@ -30,5 +33,8 @@ router.use("/channels/messenger", messengerChannel);
 router.use("/channels/email", emailChannel);
 
 router.use ("/triage", triageRoutes);
+
+router.use ("/auth", authRoutes);
+router.use ("/alerts", alertRoutes);
 
 export default router;

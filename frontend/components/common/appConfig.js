@@ -59,3 +59,24 @@ export const priorityBadgeStyles = {
   HIGH: "bg-orange-100 text-orange-900",
   URGENT: "bg-red-600 text-white",
 };
+
+export const authMessages = {
+  pendingApprovalTitle: "Account Pending Approval",
+  pendingApprovalBody:
+    "Your account has been registered, but a role has not been assigned yet. Please contact your Local Council Administrator or National Super Admin for approval before accessing the dashboard.",
+  suspendedAccountTitle: "Account Suspended",
+  suspendedAccountBody:
+    "Your dashboard access is currently inactive. Please contact your administrator to restore your role.",
+  genericServerError: "Internal server error. Please try again later.",
+  invalidUsernameError: "Invalid username. Please check your username and try again.",
+  ssoPlaceholderTitle: "MITA SSO Sign-In",
+  ssoPlaceholderBody:
+    "MITA Single Sign-On (SAML / OIDC) redirect will be enabled once deployment certificates and tenant endpoints are configured.",
+  mitaEntraPlaceholderTitle: "MITA Microsoft Entra ID",
+  mitaEntraPlaceholderBody:
+    "Direct Microsoft Entra ID authentication for government staff will activate once the MITA App Registration client ID is provisioned.",
+  checkingSession: "Checking session, please wait...",
+  loggingInRedirect: "Logging in and opening your dashboard...",
+  loadingWorkspace: "Verifying session and loading workspace...",
+  loggingOutRedirect: "Please wait, signing you out...",
+};

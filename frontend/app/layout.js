@@ -30,6 +30,8 @@ import "./globals.css";
 import PublicShell from "@/components/common/publicShell";
 import { Toaster } from "@/components/ui/sonner";
 
+import ReduxProvider from "@/store/reduxProvider";
+
 export const metadata = {
   title: "Kunsill AI • Multi-Channel Civic Resolver for Malta",
   description: "For the people, to the people. Bilingual AI triage for Malta Local Councils.",
@@ -39,8 +41,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <PublicShell>{children}</PublicShell>
-        <Toaster richColors position="top-right" />
+	<ReduxProvider>
+          <PublicShell>{children}</PublicShell>
+          <Toaster richColors position="top-right" />
+	</ReduxProvider>
       </body>
     </html>
   );

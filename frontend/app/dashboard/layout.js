@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useState }    from "react";
+import { usePathname } from "next/navigation"; //useRouter
 import {
-  UserCircle,
-  LogOut,
+  //UserCircle,
+  //LogOut,
   PanelLeftClose,
   PanelLeftOpen,
 } from "lucide-react";
@@ -12,20 +12,24 @@ import DashboardSidebar, {
   DASHBOARD_NAV_ITEMS,
 } from "@/components/dashboard/dashboardSidebar";
 
+import DashboardUserBadge from "@/components/dashboard/dashboardUserBadge";
+import DashboardAuthGuard from "@/components/dashboard/dashboardAuthGuard";
+
 export default function DashboardLayout({ children }) {
   const pathname = usePathname();
-  const router = useRouter();
+  //const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const activeItem = DASHBOARD_NAV_ITEMS.find((item) =>
     pathname.startsWith(item.href)
   );
 
-  function handleLogout() {
-    router.push("/login");
-  }
+  //function handleLogout() {
+  //  router.push("/login");
+  //}
 
   return (
+    <DashboardAuthGuard>
     <div className="h-screen overflow-hidden flex flex-col bg-slate-50 text-slate-900">
       <header className="h-16 shrink-0 bg-white border-b border-slate-200 px-4 sm:px-5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -50,22 +54,10 @@ export default function DashboardLayout({ children }) {
             {activeItem ? activeItem.label : "Dashboard"}
           </h1>
         </div>
-
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div className="flex items-center gap-2 text-sm text-slate-600">
-            <UserCircle className="h-5 w-5 text-slate-500" />
-            <span className="hidden sm:inline">Staff User</span>
-          </div>
-          <button
-            type="button"
-            onClick={handleLogout}
-            title="Logout"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 transition"
-          >
-            <LogOut className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Logout</span>
-          </button>
+	<div className="shrink-0">
+          <DashboardUserBadge />
         </div>
+        
       </header>
 
       <div className="flex-1 flex min-h-0">
@@ -73,5 +65,6 @@ export default function DashboardLayout({ children }) {
 	<main className="flex-1 overflow-y-auto p-4 sm:p-6 min-w-0">{children}</main>
       </div>
     </div>
+    </DashboardAuthGuard>
   );
 }
