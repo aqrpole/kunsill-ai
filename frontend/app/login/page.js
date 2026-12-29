@@ -72,7 +72,8 @@ export default function LoginPage() {
     setActiveProviderModal(provider);
   }
 
-	if (!hydrated || user?.role) {
+	//if (!hydrated || user?.role) {
+	if (!hydrated || user?.role || alertLoading) {
 	  return (
 	    <div className="min-h-screen flex items-center justify-center bg-slate-50 text-xs font-medium text-slate-600">
 	      {user?.role ? authMessages.loggingInRedirect : authMessages.checkingSession}

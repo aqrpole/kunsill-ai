@@ -13,6 +13,8 @@ import triageRoutes     from "./triage.js";
 import authRoutes       from "./auth.js";
 import alertRoutes      from "./alerts.js";
 
+import teamRoutes       from "./team.js";
+
 const router = Router();
 
 router.get ("/health", (req, res) => {
@@ -36,5 +38,7 @@ router.use ("/triage", triageRoutes);
 
 router.use ("/auth", authRoutes);
 router.use ("/alerts", alertRoutes);
+
+router.use ("/team", teamRoutes);
 
 export default router;

@@ -62,6 +62,7 @@ CREATE TABLE users (
                    CHECK (auth_provider IN ('LOCAL', 'MITA_SSO', 'MITA_ENTRA')),
   external_oid     VARCHAR(120) UNIQUE,
   password_hash    TEXT,
+  updated_by       UUID REFERENCES users(id),
   created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

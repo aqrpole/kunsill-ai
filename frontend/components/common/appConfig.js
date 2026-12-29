@@ -79,4 +79,23 @@ export const authMessages = {
   loggingInRedirect: "Logging in and opening your dashboard...",
   loadingWorkspace: "Verifying session and loading workspace...",
   loggingOutRedirect: "Please wait, signing you out...",
+  emailFieldLabel: "Email",
+  emailFieldPlaceholder: "name.surname@gov.mt",
+};
+// for login purposes
+export const validationRules = {
+  emailRegex       : /^[A-Za-z0-9][A-Za-z0-9._+-]*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/,
+  emailMaxLength   : 100,
+  fullNameRegex    : /^[A-Za-z][A-Za-z\s'-]{1,79}$/,
+  fullNameMinLength: 2,
+  fullNameMaxLength: 80,
+  usernameRegex    : /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+  usernameMaxLength: 40,
+};
+
+export const validationMessages = {
+  invalidFullName:
+    "Full name must be 2 to 80 characters and contain only letters, spaces, hyphens, or apostrophes.",
+  invalidEmail:
+    "Enter a valid email address (e.g. name.surname@gov.mt), maximum 100 characters.",
 };

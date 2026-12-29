@@ -3,15 +3,7 @@
 import { Megaphone } from "lucide-react";
 
 export default function AlertMarquee({ message, loading }) {
-  if (loading) {
-    return (
-      <div className="w-full border-b border-amber-300 bg-amber-100 px-4 py-2">
-        <div className="h-4 w-64 rounded bg-amber-200 animate-pulse" />
-      </div>
-    );
-  }
-
-  if (!message) return null;
+  if (loading || !message) return null;
 
   return (
     <div className="w-full overflow-hidden border-b border-amber-300 bg-amber-100 text-amber-950">
@@ -31,7 +23,7 @@ export default function AlertMarquee({ message, loading }) {
           display: inline-block;
           padding-left: 100%;
           will-change: transform;
-          animation: kunsillMarqueeRoll 88s linear infinite;
+          animation: kunsillMarqueeRoll 44s linear infinite;
         }
         .kunsill-marquee-track:hover {
           animation-play-state: paused;
