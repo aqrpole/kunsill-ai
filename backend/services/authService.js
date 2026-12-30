@@ -5,27 +5,37 @@ import {
 } from "../models/auth.js";
 import { findActiveSystemAlerts } from "../models/alert.js";
 
+const SEVERITY_PRIORITY = {
+  URGENT: 1,
+  WARNING: 2,
+  INFO: 3,
+};
+
 export async function getActiveMarqueePayload() {
-	const alerts = await findActiveSystemAlerts();
-	if (!alerts.length) {
-		return {
-			alerts: [],
-			marqueeText: "",
-			severity: null,
-			isFallback: false,
-		};
-	}
+  const alerts = await findActiveSystemAlerts();
+  if (!alerts.length) {
+    return {
+      alerts: [],
+      marqueeText: "",
+      severity: null,
+      isFallback: false,
+    };
+  }
 
-	const marqueeText = alerts
-		.map((item) => (item.title ? `${item.title}: ${item.message}` : item.message))
-		.join("   •   ");
+  const sortedAlerts = [...alerts].sort(
+    (a, b) => (SEVERITY_PRIORITY[a.severity] || 99) - (SEVERITY_PRIORITY[b.severity] || 99)
+  );
 
-	return {
-		alerts,
-		marqueeText,
-		severity: alerts[0].severity || "WARNING",
-		isFallback: false,
-	};
+  const marqueeText = sortedAlerts
+    .map((item) => `[${item.severity || "WARNING"}] ${item.title}: ${item.message}`)
+    .join("   •   ");
+
+  return {
+    alerts: sortedAlerts,
+    marqueeText,
+    severity: sortedAlerts[0].severity || "WARNING",
+    isFallback: false,
+  };
 }
 
 function mapUserDto(row) {

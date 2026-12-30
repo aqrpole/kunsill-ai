@@ -1,5 +1,6 @@
 export const commonStyles = {
-  pageContainer: "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8",
+	pageContainer: "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8",
+	barContainer : "w-full px-4 sm:px-6 lg:px-8",
   sectionSpacing: "py-16 sm:py-24",
   primaryBtn:
     "inline-flex items-center justify-center gap-2 rounded-lg bg-blue-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-900 transition",

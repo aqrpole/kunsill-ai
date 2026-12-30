@@ -7,13 +7,12 @@ import phoneChannel     from "./channels/phone.js";
 import whatsappChannel  from "./channels/whatsapp.js";
 import messengerChannel from "./channels/messenger.js";
 import emailChannel     from "./channels/email.js";
-
 import triageRoutes     from "./triage.js";
-
 import authRoutes       from "./auth.js";
 import alertRoutes      from "./alerts.js";
-
 import teamRoutes       from "./team.js";
+
+import systemRoutes     from "./system.js";
 
 const router = Router();
 
@@ -38,7 +37,8 @@ router.use ("/triage", triageRoutes);
 
 router.use ("/auth", authRoutes);
 router.use ("/alerts", alertRoutes);
-
 router.use ("/team", teamRoutes);
+
+router.use ("/system", systemRoutes);
 
 export default router;

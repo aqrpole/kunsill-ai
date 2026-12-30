@@ -99,3 +99,36 @@ export const validationMessages = {
   invalidEmail:
     "Enter a valid email address (e.g. name.surname@gov.mt), maximum 100 characters.",
 };
+// for System page tabs
+export const systemPaginationOptions = [10, 20, 50];
+
+export const systemValidationRules = {
+  alertMessageMinLength: 5,
+  alertMessageMaxLength: 300,
+  councilCodeRegex: /^[A-Z0-9]{2,3}$/,
+  councilCodeMaxLength: 3,
+  councilNameMinLength: 2,
+  councilNameMaxLength: 80,
+  deptNameMinLength: 2,
+  deptNameMaxLength: 120,
+};
+
+export const systemMessages = {
+  noAssignedTabs:
+    "No System configuration sections are currently assigned to your role.",
+  selectCouncilPrompt:
+    "Select a council or National scope above to view and manage its departments.",
+  invalidAlertMessage:
+    "Alert message must be between 5 and 300 characters.",
+  invalidCouncilCode:
+    "Council code must be 2 to 3 uppercase letters or digits (e.g. SLU).",
+  invalidCouncilName:
+    "Council name must be between 2 and 80 characters.",
+  invalidDeptName:
+    "Department name must be between 2 and 120 characters.",
+  confirmDeleteAlert: "Permanently delete this system alert?",
+  confirmDeleteCouncil: (name, code) =>
+    `Permanently delete council "${name}" (${code})? This is blocked if departments or users exist.`,
+  confirmDeleteDept: (name, id) =>
+    `Permanently delete department "${name}" (${id})? This is blocked if users or cases are linked.`,
+};

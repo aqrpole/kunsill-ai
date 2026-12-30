@@ -12,7 +12,7 @@ const SOCIAL_ITEMS = [
 export default function PublicFooter() {
   return (
     <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
-      <div className={`${commonStyles.pageContainer} py-12`}>
+      <div className={`${commonStyles.barContainer} py-12`}>
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <span className="text-lg font-extrabold tracking-tight text-white">
