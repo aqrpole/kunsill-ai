@@ -83,8 +83,10 @@ CREATE TABLE cases (
   channel                     VARCHAR(20) NOT NULL,
   citizen_name                VARCHAR(120) NOT NULL DEFAULT 'Anonymous',
   contact                     VARCHAR(160) NOT NULL DEFAULT 'Not provided',
+  citizen_email               VARCHAR(160),
+  citizen_phone               VARCHAR(25),
   location_text               VARCHAR(200),
-  message                     TEXT NOT NULL,
+  message                     VARCHAR(300) NOT NULL, -- 50 is buffer for "ATT-ERR": attachment error
   language                    VARCHAR(5) NOT NULL DEFAULT 'en',
   language_meta               JSONB NOT NULL DEFAULT '{}'::jsonb,
   external_ref                VARCHAR(160),

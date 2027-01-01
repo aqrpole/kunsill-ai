@@ -14,3 +14,6 @@ docker exec -i kunsillAiPostgres psql -U kunsill_admin -d kunsill_ai -v ON_ERROR
 docker exec -i kunsillAiPostgres psql -U kunsill_admin -d kunsill_ai \
   -c "\d users" \
   -c "SELECT username, email, auth_provider, password_hash IS NOT NULL AS has_password FROM users ORDER BY username;"
+
+# to see cases
+docker exec -i kunsillAiPostgres psql -U kunsill_admin -d kunsill_ai   -c "SELECT id, council_code, channel, citizen_name, citizen_email, citizen_phone, status, message, created_at FROM cases ORDER BY created_at DESC LIMIT 20;"
